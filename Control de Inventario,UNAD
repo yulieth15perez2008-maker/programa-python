@@ -1,0 +1,77 @@
+# Nombre: Yulieth Tatiana Perez Martinez
+# Grupo: 213022_1170
+# Programa: Ingenieria en Telecomunicaciones
+# Centro:
+
+# PROBLEMA 3: CONTROL DE INVENTARIO
+
+# --------------------------------
+# Funcion para crear la matriz
+# --------------------------------
+
+def crear_matriz():
+    datos = [
+        ["A101", "Cuadernos", 10, 20],
+        ["A102", "Lapiceros", 15, 30],
+        ["A103", "Borradores", 25, 20],
+        ["A104", "Reglas", 5, 15],
+        ["A105", "Carpetas", 12, 25]
+    ]
+    return datos
+
+
+# --------------------------------
+# Funcion para calcular la cantidad
+# que hace falta de cada articulo
+# --------------------------------
+
+def calcular_faltantes(stock_actual, stock_minimo):
+
+    if stock_actual < stock_minimo:
+        faltantes = stock_minimo - stock_actual
+    else:
+        faltantes = 0
+
+    return faltantes
+
+
+# --------------------------------
+# Funcion para mostrar los resultados
+# --------------------------------
+
+def mostrar_inventario(datos):
+
+    print("\nCONTROL DE INVENTARIO")
+    print("--------------------------------")
+
+    for articulo in datos:
+
+        codigo = articulo[0]
+        nombre = articulo[1]
+        stock_actual = articulo[2]
+        stock_minimo = articulo[3]
+
+        faltantes = calcular_faltantes(
+            stock_actual, stock_minimo
+        )
+
+        print("Codigo:", codigo)
+        print("Articulo:", nombre)
+        print("Stock actual:", stock_actual)
+        print("Stock minimo:", stock_minimo)
+
+        if faltantes > 0:
+            print("Cantidad que se debe pedir:", faltantes)
+        else:
+            print("Cantidad que se debe pedir: 0")
+
+        print("--------------------------------")
+
+
+# --------------------------------
+# Programa principal
+# --------------------------------
+
+inventario = crear_matriz()
+
+mostrar_inventario(inventario)
